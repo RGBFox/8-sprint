@@ -99,7 +99,13 @@ func (s ParcelService) Delete(number int) error {
 func main() {
 	// настройте подключение к БД
 
-	store := // создайте объект ParcelStore функцией NewParcelStore
+	db, err := sql.Open("sqlite", "tracker.db")
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	defer db.Close()
+	store := NewParcelStore(db)
 	service := NewParcelService(store)
 
 	// регистрация посылки
@@ -137,7 +143,7 @@ func main() {
 	err = service.Delete(p.Number)
 	if err != nil {
 		fmt.Println(err)
-		return
+		//return как я понял тут это лишнее так как на этом моменте программа всегда выходит
 	}
 
 	// вывод посылок клиента
@@ -169,4 +175,5 @@ func main() {
 		fmt.Println(err)
 		return
 	}
+
 }
